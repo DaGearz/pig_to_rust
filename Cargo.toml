@@ -1,0 +1,15 @@
+[package]
+name = "pig"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+name = "pig"
+path = "src/lib.rs"
+
+[[bin]]
+name = "pig"
+path = "src/main.rs"
+
+[dependencies]
+rand = "*"
