@@ -15,15 +15,18 @@ fn main() {
     let num_players = start_game();
     let mut player_scores = create_scores(num_players);
 
-    println!("{player_scores:?}");
+    //println!("{player_scores:#?}");
     
     
 
     while player_scores.iter().map(|p| p.score).max().unwrap() < MAX_SCORE {
         for i in 0..player_scores.len() {
-            println!("{} turn", player_scores[i].name);
+            println!("\n{} turn has just started", player_scores[i].name);
+            println!("Your current score is {}\n", player_scores[i].score);
             let mut current_score: i32 = 0;
+
             loop {
+                
                 let mut should_roll: String = String::new();
 
                 println!("Would you like to roll \"y\" or \"n\"");
@@ -54,6 +57,14 @@ fn main() {
             println!("Your total score = {}", player_scores[i].score);
         }
     }
-}
 
+    let mut max_score = player_scores.iter().map(|p| p.score).max().unwrap();
+
+    let (winning_idx, _) = player_scores
+    .iter()
+    .enumerate()
+    .max_by_key(|(_, p)| p.score)
+    .unwrap();
+    println!("{} is the winner with a score of {}", player_scores[winning_idx].name, max_score);
+}
 
